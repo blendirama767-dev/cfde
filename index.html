@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Education Center - education opens doors through digital skills, technology and opportunity.">
+  <meta name="theme-color" content="#030a1a">
+  <title>Home | CFDE</title>
+  <link rel="icon" type="image/png" href="logo-official.png">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('cfde-theme');
+        var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (systemDark ? 'dark' : 'light');
+      } catch (e) {
+        root.dataset.theme = 'light';
+      }
+      root.classList.add('js');
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        root.classList.add('motion');
+        /* Failsafe: if the animation engine never starts, show everything. */
+        setTimeout(function () {
+          if (!root.classList.contains('motion-ok')) root.classList.remove('motion');
+        }, 3500);
+      }
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="gsap.min.js?v=3.12.5"></script>
+  <script defer src="ScrollTrigger.min.js?v=3.12.5"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main" data-i18n="skip_link">Kalo te përmbajtja</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-door" viewBox="0 0 64 80">
+      <path class="ld-frame" d="M6 78V22C6 11 13 4 24 4h16c11 0 18 7 18 18v56" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" pathLength="1"/>
+      <path class="ld-leaf" d="M18 20l20-6v62l-20 0z" fill="#2D8CFF"/>
+    </svg>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="navbar">
+    <a class="brand" href="index.html" aria-label="Digital Education Center">
+      <img src="logo-official.png" alt="Digital Education" width="120" height="74">
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
+              <a class="active" style="--i:0" href="index.html" aria-current="page"><span data-i18n="nav_home">Ballina</span></a>
+              <a class="" style="--i:1" href="about.html"><span data-i18n="nav_about">Rreth nesh</span></a>
+              <a class="" style="--i:2" href="areas.html"><span data-i18n="nav_areas">Fushat e veprimit</span></a>
+              <a class="" style="--i:3" href="projects.html"><span data-i18n="nav_projects">Projekte &amp; Aktivitete</span></a>
+              <a class="" style="--i:4" href="engage.html"><span data-i18n="nav_engage">Angazhohu</span></a>
+              <a class="" style="--i:5" href="contact.html"><span data-i18n="nav_contact">Kontakt</span></a>
+            <div class="mobile-only mobile-lang language" aria-label="Language">
+        <button class="lang active" data-lang="sq" type="button">SQ</button>
+        <button class="lang" data-lang="en" type="button">EN</button>
+        <button class="lang" data-lang="de" type="button">DE</button>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ndrysho temën" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.7A8 8 0 0 1 9.3 3 7 7 0 1 0 21 14.7Z"></path></svg>
+      </button>
+      <div class="language desktop-lang" aria-label="Language">
+        <button class="lang active" data-lang="sq" type="button">SQ</button>
+        <button class="lang" data-lang="en" type="button">EN</button>
+        <button class="lang" data-lang="de" type="button">DE</button>
+      </div>
+      <a class="nav-cta magnetic" href="contact.html" data-i18n="nav_cta">Na kontakto</a>
+      <button class="menu-toggle" aria-label="Hap menunë" aria-expanded="false" aria-controls="navlinks" type="button"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+    
+<!-- 00 · Hero: the door opens as you scroll and the camera moves through it -->
+<section class="hero" id="hero" data-nav-dark>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-aurora a1"></div>
+    <div class="hero-aurora a2"></div>
+    <div class="hero-stars"></div>
+    <div class="hero-floor"></div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="chapter-tag"><span>CFDE</span><span data-i18n="hero_kicker">Qendra për Edukim Digjital</span></p>
+    <h1 class="hero-title"><span class="line"><span data-i18n="hero_title">Aftësi digjitale për të mësuar dhe për t’u zhvilluar</span></span></h1>
+    <p class="hero-lead" data-i18n="hero_text">Qendra për Edukim Digjital është një organizatë joprofitabile që promovon dhe ofron edukim joformal dhe trajnime profesionale në teknologjinë e informacionit.</p>
+    <div class="hero-actions">
+      <a class="button primary magnetic" href="about.html"><span data-i18n="hero_btn_about">Njihu me ne</span></a>
+      <a class="button glass magnetic" href="contact.html"><span data-i18n="hero_btn_contact">Na kontakto</span> <i aria-hidden="true">↗</i></a>
+    </div>
+  </div>
+
+  <div class="door-stage" aria-hidden="true">
+    <div class="door-glow"></div>
+    <div class="door3d">
+      <div class="door-portal">
+        <div class="portal-sky"></div>
+        <div class="portal-sun"></div>
+        <div class="portal-grid"></div>
+        <p class="portal-text" data-i18n="portal_text">Edukimi hap dyer.</p>
+      </div>
+      <div class="door-leaf-wrap">
+        <div class="door-leaf">
+          <span class="leaf-panel p1"></span><span class="leaf-panel p2"></span>
+          <span class="leaf-panel p3"></span><span class="leaf-panel p4"></span>
+          <span class="leaf-hinge h1"></span><span class="leaf-hinge h2"></span>
+          <span class="leaf-handle"><i></i></span>
+        </div>
+        <div class="leaf-edge"></div>
+      </div>
+      <div class="door-frame"><span class="frame-head"></span></div>
+      <div class="door-sill"></div>
+      <div class="door-rays"></div>
+      <svg class="door-cursor" viewBox="0 0 24 24"><path d="M5 3l14 6.5-6 1.8L11 18z" fill="#fff" stroke="#08204A" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="door-reflection"></div>
+  </div>
+
+  <div class="hero-flood" aria-hidden="true"></div>
+  <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-line"></span><small data-i18n="hero_scroll">Lëviz poshtë për ta hapur</small></div>
+</section>
+
+<!-- 01 · Kush jemi -->
+<section class="statement section" id="who">
+  <div class="container">
+    <p class="chapter-tag" data-reveal><span>01</span><span data-i18n="who_label">Kush jemi</span></p>
+    <p class="statement-text" data-split-words data-i18n="statement_text">Hapim dyer drejt aftësive digjitale.</p>
+    <div class="statement-foot" data-reveal>
+      <p data-i18n="statement_sub">Shoqatë joprofitabile për edukim joformal dhe trajnime profesionale në teknologjinë e informacionit.</p>
+      <a class="arrow-link statement-link" href="about.html"><span data-i18n="hero_btn_about">Njihu me ne</span> <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="bento-section section alt facts" aria-label="CFDE">
+  <div class="container">
+    <div class="bento">
+      <article class="tile tile-xl spotlight" data-reveal>
+        <div class="tile-copy">
+          <span class="tile-icon">IT</span>
+          <h3 data-i18n="fact_edu_title">Edukim joformal dhe trajnime profesionale në IT</h3>
+          <p data-i18n="fact_edu_text">Për individë që duan të zhvillojnë aftësi dhe kompetenca digjitale, në mënyrë praktike.</p>
+        </div>
+        <div class="tile-art code-art" aria-hidden="true">
+          <pre><span class="c-k">const</span> <span class="c-v">aftesia</span> = <span class="c-f">meso</span>(<span class="c-s">'digjitale'</span>);
+<span class="c-k">if</span> (aftesia) {
+  <span class="c-f">hap</span>(<span class="c-s">'derën e radhës'</span>);
+}<span class="caret"></span></pre>
+        </div>
+      </article>
+      <article class="tile tile-tall spotlight" data-reveal>
+        <div class="tile-copy">
+          <span class="tile-icon">✦</span>
+          <h3 data-i18n="fact_comp_title">Kompetenca digjitale</h3>
+          <p data-i18n="fact_comp_text">Qëllimi ynë është ngritja e aftësive dhe kompetencave digjitale të individëve.</p>
+        </div>
+        <div class="tile-art orbit-art" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span><i></i></div>
+      </article>
+      <article class="tile tile-accent spotlight" data-reveal>
+        <div class="tile-copy">
+          <span class="tile-big" data-i18n="bento_nonprofit_title">Joprofitabile</span>
+          <p data-i18n="bento_nonprofit_text">Burimet dhe të ardhurat përdoren për qëllimet jofitimprurëse të shoqatës.</p>
+        </div>
+      </article>
+      <article class="tile spotlight" data-reveal>
+        <div class="tile-copy">
+          <span class="tile-big">CFDE</span>
+          <p data-i18n="fact_short_text">Shkurtesa zyrtare e Qendrës për Edukim Digjital / Digital Education Center.</p>
+        </div>
+      </article>
+      <article class="tile tile-wide spotlight" data-reveal>
+        <div class="tile-copy">
+          <span class="tile-icon pin">⌖</span>
+          <h3 data-i18n="bento_place_title">Prishtinë, Kosovë</h3>
+          <p>Dervish Çollaku, No.76, 10000</p>
+        </div>
+        <div class="tile-art map-art" aria-hidden="true"><span class="ping"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<section class="marquee-band" aria-label="CFDE focus">
+  <div class="marquee" data-direction="left">
+    <div class="marquee-track">
+            <div class="marquee-group">
+        <span data-i18n="m_1">Edukim joformal</span><i>✦</i>
+        <span data-i18n="m_2">Trajnime profesionale në IT</span><i>✦</i>
+        <span data-i18n="m_3">Kompetenca digjitale</span><i>✦</i>
+        <span data-i18n="m_4">Përfshirje</span><i>✦</i>
+      </div>
+            <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="m_1">Edukim joformal</span><i>✦</i>
+        <span data-i18n="m_2">Trajnime profesionale në IT</span><i>✦</i>
+        <span data-i18n="m_3">Kompetenca digjitale</span><i>✦</i>
+        <span data-i18n="m_4">Përfshirje</span><i>✦</i>
+      </div>
+          </div>
+  </div>
+  <div class="marquee outline" data-direction="right" aria-hidden="true">
+    <div class="marquee-track">
+            <div class="marquee-group">
+        <span data-i18n="m_5">Teknologji e përgjegjshme</span><i>✦</i>
+        <span data-i18n="m_6">Mundësi të reja</span><i>✦</i>
+        <span data-i18n="m_7">Vetëbesim digjital</span><i>✦</i>
+        <span data-i18n="m_8">Bashkëpunim</span><i>✦</i>
+      </div>
+            <div class="marquee-group">
+        <span data-i18n="m_5">Teknologji e përgjegjshme</span><i>✦</i>
+        <span data-i18n="m_6">Mundësi të reja</span><i>✦</i>
+        <span data-i18n="m_7">Vetëbesim digjital</span><i>✦</i>
+        <span data-i18n="m_8">Bashkëpunim</span><i>✦</i>
+      </div>
+          </div>
+  </div>
+</section>
+
+<!-- 02 · Fushat e veprimit: stacked sticky cards -->
+<section class="paths section" id="areas">
+  <div class="container">
+    <div class="section-intro split">
+      <div>
+        <p class="chapter-tag" data-reveal><span>02</span><span data-i18n="areas_label">Fushat e veprimit</span></p>
+        <h2 class="display" data-words data-i18n="areas_home_title">Tri fusha. Një qëllim.</h2>
+      </div>
+      <a class="arrow-link" href="areas.html" data-reveal><span data-i18n="view_areas">Të gjitha fushat</span> <i aria-hidden="true">→</i></a>
+    </div>
+    <div class="stack">
+      <a class="stack-card card-navy" href="areas.html#education" style="--i:0">
+        <div class="stack-copy">
+          <span class="stack-num">01 / 03</span>
+          <p class="stack-label" data-i18n="area_education_label">Edukim</p>
+          <h3 data-i18n="area_education_title">Edukim dhe trajnim</h3>
+          <p data-i18n="area_education_text">Promovojmë dhe ofrojmë edukim joformal dhe trajnime profesionale që synojnë zhvillimin e aftësive digjitale.</p>
+          <span class="arrow-link light"><span data-i18n="path_cta">Mëso më shumë</span> <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="stack-visual vis-learn" aria-hidden="true">
+          <div class="vl-window">
+            <div class="vl-bar"><i></i><i></i><i></i></div>
+            <div class="vl-lines"><span style="--w:72%"></span><span style="--w:54%"></span><span style="--w:86%"></span><span style="--w:40%"></span><span style="--w:66%"></span></div>
+            <svg class="vl-cursor" viewBox="0 0 24 24"><path d="M5 3l14 6.5-6 1.8L11 18z" fill="#fff"/></svg>
+          </div>
+        </div>
+      </a>
+      <a class="stack-card card-blue" href="areas.html#it" style="--i:1">
+        <div class="stack-copy">
+          <span class="stack-num">02 / 03</span>
+          <p class="stack-label" data-i18n="area_it_label">IT</p>
+          <h3 data-i18n="area_it_title">Teknologji informative</h3>
+          <p data-i18n="area_it_text">E përqendrojmë veprimtarinë tonë në fushën e IT-së, për ngritjen e kompetencave digjitale.</p>
+          <span class="arrow-link light"><span data-i18n="path_cta">Mëso më shumë</span> <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="stack-visual vis-build" aria-hidden="true">
+          <div class="vb-grid"><span style="--d:0"></span><span style="--d:1"></span><span style="--d:2"></span><span style="--d:3"></span><span style="--d:4"></span><span style="--d:5"></span><span style="--d:6"></span><span style="--d:7"></span><span style="--d:8"></span></div>
+        </div>
+      </a>
+      <a class="stack-card card-ice" href="areas.html#funds" style="--i:2">
+        <div class="stack-copy">
+          <span class="stack-num">03 / 03</span>
+          <p class="stack-label" data-i18n="area_funds_label">Fonde</p>
+          <h3 data-i18n="area_funds_title">Dhënie të fondeve</h3>
+          <p data-i18n="area_funds_text">Fushëveprimi ynë përfshin dhënien e fondeve. Mundësitë dhe kushtet publikohen kur ka programe të miratuara dhe thirrje të hapura.</p>
+          <span class="arrow-link"><span data-i18n="path_cta">Mëso më shumë</span> <i aria-hidden="true">→</i></span>
+        </div>
+        <div class="stack-visual vis-funds" aria-hidden="true">
+          <div class="vf-bars"><span style="--h:38%"></span><span style="--h:58%"></span><span style="--h:46%"></span><span style="--h:74%"></span><span style="--h:92%"></span></div>
+          <div class="vf-seed"></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Latest work -->
+<section class="latest-work section alt" id="latest">
+  <div class="container">
+    <div class="section-intro split">
+      <div>
+        <p class="chapter-tag" data-reveal><span>03</span><span data-i18n="latest_label">Aktivitetet e fundit</span></p>
+        <h2 class="display" data-words data-i18n="latest_title">Çfarë po hapet tani.</h2>
+      </div>
+      <a class="arrow-link" href="projects.html" data-reveal><span data-i18n="view_all">Shiko të gjitha</span> <i aria-hidden="true">→</i></a>
+    </div>
+            <div class="empty-state" data-reveal>
+            <div class="empty-icon">    <svg class="door-mark" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+      <path class="dm-frame" d="M6 78V22C6 11 13 4 24 4h16c11 0 18 7 18 18v56" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <path class="dm-leaf" d="M18 20l20-6v62l-20 0z" fill="#0B60BA"/>
+      <path class="dm-cursor" d="M41 30l9 4-4 1.4-1.4 4z" fill="#fff"/>
+    </svg>
+    </div>
+            <div>
+                <h3 data-i18n="empty_posts_title">Aktivitetet do të publikohen këtu</h3>
+                <p data-i18n="empty_posts_text">Njoftimet dhe mundësitë e pjesëmarrjes do të shfaqen pasi të jenë konfirmuar.</p>
+            </div>
+        </div>
+          </div>
+</section>
+
+<!-- 04 · Si të angazhohesh: horizontal scroll -->
+<section class="process section" id="process">
+  <div class="process-pin">
+    <div class="container process-head">
+      <p class="chapter-tag" data-reveal><span>04</span><span data-i18n="join_label">Angazhohu</span></p>
+      <h2 class="display" data-words data-i18n="join_title">Si të bëhesh pjesë e CFDE-së.</h2>
+    </div>
+    <div class="process-track">
+            <article class="process-panel" data-reveal>
+        <div class="pp-top"><span class="pp-num">01</span><span class="pp-of">/ 03</span></div>
+        <div class="pp-visual pv-1" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3 data-i18n="join_1_title">Ndaj qëllimet tona</h3>
+        <p data-i18n="join_1_text">Anëtarësimi është i hapur për çdo person që pranon statutin dhe angazhohet për qëllimet e organizatës, pa diskriminim.</p>
+      </article>
+            <article class="process-panel" data-reveal>
+        <div class="pp-top"><span class="pp-num">02</span><span class="pp-of">/ 03</span></div>
+        <div class="pp-visual pv-2" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3 data-i18n="join_2_title">Na kontakto</h3>
+        <p data-i18n="join_2_text">Na shkruaj ose na telefono për anëtarësim, bashkëpunim ose për t’u informuar për mundësitë.</p>
+      </article>
+            <article class="process-panel" data-reveal>
+        <div class="pp-top"><span class="pp-num">03</span><span class="pp-of">/ 03</span></div>
+        <div class="pp-visual pv-3" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3 data-i18n="join_3_title">Vendimi i Kuvendit</h3>
+        <p data-i18n="join_3_text">Dërgimi i një kërkese nuk përbën anëtarësim automatik. Pranimi i anëtarëve bëhet nga Kuvendi sipas statutit.</p>
+      </article>
+            <article class="process-panel process-end" data-reveal>
+            <svg class="door-mark big-mark" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+      <path class="dm-frame" d="M6 78V22C6 11 13 4 24 4h16c11 0 18 7 18 18v56" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <path class="dm-leaf" d="M18 20l20-6v62l-20 0z" fill="#0B60BA"/>
+      <path class="dm-cursor" d="M41 30l9 4-4 1.4-1.4 4z" fill="#fff"/>
+    </svg>
+            <h3 data-i18n="process_end">Hapi i radhës është i yti.</h3>
+        <a class="button primary magnetic" href="engage.html"><span data-i18n="nav_engage">Angazhohu</span></a>
+      </article>
+    </div>
+    <div class="container"><div class="process-progress" aria-hidden="true"><span></span></div></div>
+  </div>
+</section>
+
+<!-- 05 · FAQ -->
+<section class="faq section alt" id="faq">
+  <div class="container faq-layout">
+    <div class="faq-head">
+      <p class="chapter-tag" data-reveal><span>05</span><span data-i18n="faq_label">Pyetje të shpeshta</span></p>
+      <h2 class="display" data-words data-i18n="faq_title">Pyetjet që na bëhen më shpesh.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" data-reveal>
+        <summary><span class="faq-n">01</span><span class="faq-q" data-i18n="faq_q1">Çfarë është CFDE?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a"><div><p data-i18n="faq_a1">Qendra për Edukim Digjital / Digital Education Center (CFDE) është një shoqatë joprofitabile që promovon edukimin joformal dhe trajnimet profesionale në teknologjinë e informacionit.</p></div></div>
+      </details>
+      <details class="faq-item" data-reveal>
+        <summary><span class="faq-n">02</span><span class="faq-q" data-i18n="faq_q2">Kush mund të bëhet anëtar?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a"><div><p data-i18n="faq_a2">Çdo person që pranon statutin dhe angazhohet për qëllimet e organizatës, pa diskriminim. Pranimi i anëtarëve bëhet nga Kuvendi sipas statutit.</p></div></div>
+      </details>
+      <details class="faq-item" data-reveal>
+        <summary><span class="faq-n">03</span><span class="faq-q" data-i18n="faq_q3">A jep CFDE fonde?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a"><div><p data-i18n="faq_a3">Fushëveprimi ynë përfshin dhënien e fondeve. Mundësitë konkrete dhe kushtet e pjesëmarrjes publikohen vetëm kur ka programe të miratuara dhe thirrje të hapura.</p></div></div>
+      </details>
+      <details class="faq-item" data-reveal>
+        <summary><span class="faq-n">04</span><span class="faq-q" data-i18n="faq_q4">Ku publikohen aktivitetet dhe thirrjet?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a"><div><p data-i18n="faq_a4">Te faqja Projekte & Aktivitete, vetëm pasi të jenë konfirmuar.</p></div></div>
+      </details>
+      <details class="faq-item" data-reveal>
+        <summary><span class="faq-n">05</span><span class="faq-q" data-i18n="faq_q5">Si qeveriset organizata?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+        <div class="faq-a"><div><p data-i18n="faq_a5">Strukturat udhëheqëse janë Kuvendi i Anëtarëve dhe Bordi Ekzekutiv. Kuvendi është organi më i lartë qeverisës; Bordi propozon planet dhe programet, mbikëqyr aktivitetet dhe përgatit raportet për Kuvendin.</p></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Ftesa për bashkëpunim -->
+<section class="closing" id="closing" data-nav-dark>
+  <div class="closing-bg" aria-hidden="true"><div class="closing-light"></div></div>
+  <div class="container closing-inner">
+    <div class="closing-door" aria-hidden="true">
+      <span class="cd-frame"></span><span class="cd-light"></span><span class="cd-leaf"></span>
+    </div>
+    <p class="chapter-tag center" data-reveal><span>06</span><span data-i18n="closing_label">Ftesë për bashkëpunim</span></p>
+    <h2 class="closing-title" data-words data-i18n="home_cta_title">Le të hapim dyer të reja së bashku.</h2>
+    <p class="closing-lead" data-reveal data-i18n="closing_text">Nëse ndani qëllimet tona dhe dëshironi të informoheni për anëtarësim ose bashkëpunim, na kontaktoni.</p>
+    <div class="hero-actions center" data-reveal>
+      <a class="button light magnetic" href="contact.html"><span data-i18n="hero_btn_contact">Na kontakto</span></a>
+      <a class="button glass magnetic" href="engage.html"><span data-i18n="nav_engage">Angazhohu</span> <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer" data-nav-dark>
+  <div class="container footer-top">
+    <div class="footer-brand">
+          <svg class="door-mark footer-mark" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+      <path class="dm-frame" d="M6 78V22C6 11 13 4 24 4h16c11 0 18 7 18 18v56" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <path class="dm-leaf" d="M18 20l20-6v62l-20 0z" fill="#0B60BA"/>
+      <path class="dm-cursor" d="M41 30l9 4-4 1.4-1.4 4z" fill="#fff"/>
+    </svg>
+          <p class="footer-tagline" data-i18n="footer_tagline">Edukimi hap dyer.</p>
+      <p data-i18n="footer_text">Qendra për Edukim Digjital është një organizatë joprofitabile që ndihmon njerëzit të zhvillojnë aftësi dhe besim në botën digjitale.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_nav">Navigimi</h4>
+              <a href="index.html" data-i18n="nav_home">Ballina</a>
+              <a href="about.html" data-i18n="nav_about">Rreth nesh</a>
+              <a href="areas.html" data-i18n="nav_areas">Fushat e veprimit</a>
+              <a href="projects.html" data-i18n="nav_projects">Projekte &amp; Aktivitete</a>
+              <a href="engage.html" data-i18n="nav_engage">Angazhohu</a>
+              <a href="contact.html" data-i18n="nav_contact">Kontakt</a>
+          </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_info">Informacione</h4>
+      <a href="documents.html" data-i18n="nav_documents">Dokumente dhe transparencë</a>
+      <a href="privacy.html" data-i18n="nav_privacy">Privatësia</a>
+      <span data-i18n="footer_focus_1">Edukim joformal</span>
+      <span data-i18n="footer_focus_2">Trajnime profesionale në IT</span>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Kontakti</h4>
+      <a href="tel:+38348600044">+383 48 600 044</a>
+      <span data-address data-sq="Dervish Çollaku, No.76, 10000, Prishtinë, Kosovë" data-en="Dervish Çollaku, No.76, 10000, Pristina, Kosovo" data-de="Dervish Çollaku, Nr. 76, 10000, Pristina, Kosovo">Dervish Çollaku, No.76, 10000, Prishtinë, Kosovë</span>
+              <span><span data-i18n="email_lbl">Email</span>: <span data-i18n="email_soon">së shpejti</span></span>
+                </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">CFDE</div>
+  <div class="container copyright">
+    <span>© <span id="year">2026</span> CFDE · <span data-i18n="footer_rights">Qendra për Edukim Digjital</span></span>
+    <div class="copyright-links">
+      <a href="documents.html" data-i18n="nav_documents_short">Dokumente</a>
+      <a href="privacy.html" data-i18n="nav_privacy">Privatësia</a>
+      <button class="to-top" type="button" data-i18n="back_to_top">Kthehu lart ↑</button>
+    </div>
+  </div>
+</footer>
+<div class="chat" id="chat">
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">    <svg class="door-mark chat-mark" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+      <path class="dm-frame" d="M6 78V22C6 11 13 4 24 4h16c11 0 18 7 18 18v56" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <path class="dm-leaf" d="M18 20l20-6v62l-20 0z" fill="#0B60BA"/>
+      <path class="dm-cursor" d="M41 30l9 4-4 1.4-1.4 4z" fill="#fff"/>
+    </svg>
+    <i></i></span>
+      <div>
+        <strong id="chatTitle" data-i18n="chat_title">Asistenti i CFDE-së</strong>
+        <small data-i18n="chat_sub">Përgjigje të menjëhershme</small>
+      </div>
+      <button class="chat-close" type="button" data-chat-close aria-label="Mbyll" data-i18n-aria="chat_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label class="sr-only" for="chatInput" data-i18n="chat_placeholder">Shkruaj pyetjen…</label>
+      <input id="chatInput" type="text" maxlength="200" placeholder="Shkruaj pyetjen…" data-i18n-placeholder="chat_placeholder">
+      <button type="submit" aria-label="Dërgo" data-i18n-aria="chat_send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>
+    </form>
+    <footer class="chat-foot">
+                  <a class="chat-link tel" href="tel:+38348600044"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="chat_call">Telefono</span></a>
+    </footer>
+  </section>
+  <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <span class="chat-fab-icon" aria-hidden="true">
+      <svg class="ic-open" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15" cy="10.5" r="1.1" fill="currentColor"/></svg>
+      <svg class="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="chat-fab-label" data-i18n="chat_fab">Pyet CFDE</span>
+  </button>
+</div>
+<script type="application/json" id="chatData">{"faq":[{"id":1,"q":{"sq":"Çfarë është CFDE?","en":"What is CFDE?","de":"Was ist CFDE?"},"a":{"sq":"Qendra për Edukim Digjital \/ Digital Education Center (CFDE) është një shoqatë joprofitabile që promovon dhe ofron edukim joformal dhe trajnime profesionale në teknologjinë e informacionit.","en":"The Digital Education Center (CFDE) is a nonprofit association that promotes and provides non-formal education and professional training in information technology.","de":"Das Zentrum für digitale Bildung (CFDE) ist ein gemeinnütziger Verein, der non-formale Bildung und berufliche Weiterbildung in der Informationstechnologie fördert und anbietet."},"k":"cfde, kush, jeni, cfare, eshte, shoqate, ojq, qendra, edukim digjital, digital education, who, about, wer, verein","l":"about.html"},{"id":2,"q":{"sq":"Cili është misioni juaj?","en":"What is your mission?","de":"Was ist Ihre Mission?"},"a":{"sq":"Misioni ynë është të kontribuojmë në ngritjen e aftësive dhe kompetencave digjitale përmes edukimit joformal dhe trajnimeve profesionale në IT.","en":"Our mission is to contribute to raising digital skills and competencies through non-formal education and professional IT training.","de":"Unsere Mission ist es, durch non-formale Bildung und berufliche IT-Weiterbildung zur Stärkung digitaler Fähigkeiten und Kompetenzen beizutragen."},"k":"mision, qellim, synim, pse, mission, goal, purpose, ziel, zweck","l":"about.html"},{"id":3,"q":{"sq":"Me çfarë merreni?","en":"What do you work on?","de":"Woran arbeiten Sie?"},"a":{"sq":"Fushat tona të veprimit janë: edukim dhe trajnim, teknologji informative dhe dhënie të fondeve.","en":"Our areas of work are: education and training, information technology and providing funding.","de":"Unsere Arbeitsbereiche sind: Bildung und Weiterbildung, Informationstechnologie und Förderung."},"k":"fusha, veprim, punoni, beni, merreni, aktivitet, areas, work, programs, bereiche, arbeit","l":"areas.html"},{"id":4,"q":{"sq":"A organizoni trajnime?","en":"Do you offer trainings?","de":"Bieten Sie Weiterbildungen an?"},"a":{"sq":"Po, promovojmë dhe ofrojmë edukim joformal dhe trajnime profesionale në IT. Trajnimet konkrete publikohen te “Projekte \u0026 Aktivitete” sapo të miratohen.","en":"Yes, we promote and provide non-formal education and professional IT training. Specific trainings are published under “Projects \u0026 Activities” once approved.","de":"Ja, wir fördern und bieten non-formale Bildung und berufliche IT-Weiterbildung an. Konkrete Kurse werden nach Genehmigung unter „Projekte \u0026 Aktivitäten“ veröffentlicht."},"k":"trajnim, kurs, kurse, mesim, programim, it, aplikoj, aplikim, training, course, courses, apply, kurs, weiterbildung, bewerben","l":"projects.html"},{"id":5,"q":{"sq":"Si bëhem anëtar?","en":"How do I become a member?","de":"Wie werde ich Mitglied?"},"a":{"sq":"Anëtarësimi është i hapur për çdo person që pranon statutin dhe angazhohet për qëllimet e organizatës, pa diskriminim. Na kontaktoni për anëtarësim; pranimi i anëtarëve bëhet nga Kuvendi sipas statutit.","en":"Membership is open to anyone who accepts the statute and commits to the organization’s goals, without discrimination. Contact us about membership; members are admitted by the Assembly according to the statute.","de":"Die Mitgliedschaft steht allen offen, die die Satzung akzeptieren und sich für die Ziele der Organisation einsetzen. Kontaktieren Sie uns; über die Aufnahme entscheidet die Mitgliederversammlung gemäß Satzung."},"k":"anetar, anetaresim, bashkohem, antaresohem, angazhohem, member, membership, join, mitglied, mitgliedschaft","l":"engage.html"},{"id":6,"q":{"sq":"A jepni fonde?","en":"Do you provide funding?","de":"Vergeben Sie Fördermittel?"},"a":{"sq":"Fushëveprimi ynë përfshin dhënien e fondeve. Mundësitë konkrete dhe kushtet publikohen vetëm kur ka programe të miratuara dhe thirrje të hapura, te “Projekte \u0026 Aktivitete”.","en":"Our scope includes providing funding. Specific opportunities and conditions are published only when there are approved programs and open calls, under “Projects \u0026 Activities”.","de":"Unser Tätigkeitsbereich umfasst die Vergabe von Fördermitteln. Konkrete Möglichkeiten werden nur bei genehmigten Programmen und offenen Ausschreibungen unter „Projekte \u0026 Aktivitäten“ veröffentlicht."},"k":"fond, fonde, grant, financim, thirrje, mbeshtetje, para, funding, grants, call, foerderung, foerdermittel, ausschreibung","l":"areas.html"},{"id":7,"q":{"sq":"Ku publikohen aktivitetet dhe thirrjet?","en":"Where are activities and calls published?","de":"Wo werden Aktivitäten veröffentlicht?"},"a":{"sq":"Të gjitha lajmet, eventet, trajnimet dhe thirrjet e konfirmuara publikohen te faqja “Projekte \u0026 Aktivitete”.","en":"All confirmed news, events, trainings and calls are published on the “Projects \u0026 Activities” page.","de":"Alle bestätigten Neuigkeiten, Veranstaltungen, Kurse und Ausschreibungen erscheinen auf der Seite „Projekte \u0026 Aktivitäten“."},"k":"lajme, event, evente, aktivitete, projekte, njoftime, te reja, news, events, projects, neuigkeiten, veranstaltungen","l":"projects.html"},{"id":8,"q":{"sq":"Ku ndodheni?","en":"Where are you located?","de":"Wo befinden Sie sich?"},"a":{"sq":"Na gjeni në adresën: Dervish Çollaku, No.76, 10000, Prishtinë, Kosovë.","en":"You can find us at: Dervish Çollaku, No.76, 10000, Pristina, Kosovo.","de":"Sie finden uns hier: Dervish Çollaku, Nr. 76, 10000, Pristina, Kosovo."},"k":"ku, ndodheni, gjendeni, gjej, adresa, lokacion, vendndodhje, zyra, prishtine, harta, where, address, location, located, office, wo, adresse, befinden","l":"contact.html"},{"id":9,"q":{"sq":"Si mund t’ju kontaktoj?","en":"How can I contact you?","de":"Wie kann ich Sie kontaktieren?"},"a":{"sq":"Mund të na telefononi në +383 48 600 044 ose të na vizitoni në Dervish Çollaku, No.76, 10000, Prishtinë, Kosovë. Email: do të publikohet së shpejti.","en":"You can call us at +383 48 600 044 or visit us at Dervish Çollaku, No.76, 10000, Pristina, Kosovo. Email: coming soon.","de":"Rufen Sie uns an unter +383 48 600 044 oder besuchen Sie uns: Dervish Çollaku, Nr. 76, 10000, Pristina, Kosovo. E-Mail: folgt in Kürze."},"k":"kontakt, telefon, numer, email, mail, thirr, shkruaj, flas, contact, phone, call, email, kontakt, telefon, anrufen","l":"contact.html"},{"id":10,"q":{"sq":"Si qeveriset organizata?","en":"How is the organization governed?","de":"Wie wird die Organisation geführt?"},"a":{"sq":"Strukturat udhëheqëse janë Kuvendi i Anëtarëve dhe Bordi Ekzekutiv. Kuvendi është organi më i lartë qeverisës; Bordi propozon planet dhe programet dhe përgatit raportet për Kuvendin.","en":"The governing bodies are the Assembly of Members and the Executive Board. The Assembly is the highest body; the Board proposes plans and programs and prepares reports for the Assembly.","de":"Die Leitungsorgane sind die Mitgliederversammlung und der Vorstand. Die Versammlung ist das höchste Organ; der Vorstand schlägt Pläne vor und erstellt Berichte für die Versammlung."},"k":"kuvend, bord, drejtor, drejton, udheheq, kryetar, qeveris, menaxh, struktura, governance, board, assembly, leads, runs, vorstand, versammlung, leitung","l":"about.html"},{"id":11,"q":{"sq":"A mund të bashkëpunojmë?","en":"Can we collaborate?","de":"Können wir zusammenarbeiten?"},"a":{"sq":"Po. Organizatat dhe profesionistët mund të lidhen me CFDE rreth edukimit, teknologjisë dhe ngritjes së kompetencave digjitale. Na kontaktoni dhe na tregoni idenë tuaj.","en":"Yes. Organizations and professionals can connect with CFDE around education, technology and digital competencies. Contact us and tell us your idea.","de":"Ja. Organisationen und Fachleute können sich mit CFDE zu Bildung, Technologie und digitalen Kompetenzen austauschen. Kontaktieren Sie uns."},"k":"bashkepunim, partner, partneritet, kompani, organizate, vullnetar, collaborate, partnership, volunteer, zusammenarbeit, partner","l":"engage.html"}],"wa":"","vb":"","tel":"38348600044"}</script>
+    </body>
+</html>
+    
