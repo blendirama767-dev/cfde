@@ -1168,3 +1168,57 @@ a.way:hover > i { transform: translateX(4px); }
 .team-group-head h3 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.03em; color: var(--heading); }
 .team-group-head p { margin: 0; flex: 1 1 320px; color: var(--muted); font-size: 16px; }
 .team-count { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--blue-2) 16%, transparent); color: var(--blue-2); font-weight: 700; font-size: 14px; }
+
+/* ==========================================================================
+   Team cards (BGT-style) + member profile
+   ========================================================================== */
+.team-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.team-card { justify-items: center; text-align: center; padding: 34px 26px 26px; gap: 6px; border: 1px solid var(--line); }
+.team-card .team-photo { width: 112px; height: 112px; margin: 0 0 14px; box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line-strong), 0 14px 30px -12px rgba(11,96,186,.55); }
+.team-card .team-photo span { font-size: 42px; }
+.team-card h3 { font-size: 21px; letter-spacing: -.02em; }
+.team-card h3 a { color: var(--heading); }
+.team-card h3 a:hover { color: var(--blue-2); }
+.team-card .team-role { font-size: 15.5px; line-height: 1.35; }
+.team-card .team-bio { text-align: left; justify-self: stretch; margin-top: 10px; font-size: 15px; line-height: 1.65;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.team-chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: color-mix(in srgb, var(--blue-2) 14%, transparent); color: var(--blue-2); }
+.team-card .team-chip { justify-self: start; }
+.team-chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.team-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; justify-self: stretch; }
+.team-card .team-actions { justify-content: center; padding-top: 18px; border-top: 1px solid var(--line); }
+.tbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  color: var(--heading); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color .25s, box-shadow .25s, color .25s, transform .3s var(--ease); }
+.tbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a.tbtn:hover { box-shadow: inset 0 0 0 1px var(--blue-2); color: var(--blue-2); transform: translateY(-1px); }
+.tbtn.is-primary { background: var(--blue); color: #fff; box-shadow: none; }
+a.tbtn.is-primary:hover { background: #0a6fd8; color: #fff; }
+.tbtn.is-off { opacity: .4; cursor: not-allowed; }
+.team-card .tbtn { flex: 1 1 auto; }
+
+.member-hero { padding-bottom: clamp(56px, 7vw, 96px); text-align: left; }
+.member-hero-inner { max-width: var(--max, 1240px); }
+.member-back { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: clamp(28px, 4vw, 48px); }
+.member-back:hover { color: var(--blue-2); }
+.page-hero.member-hero .member-kicker { font: 600 13px/1 ui-monospace, monospace; letter-spacing: .26em; text-transform: uppercase; color: var(--blue-2); margin: 0 0 18px; }
+.member-hero h1, .member-hero h1 .wi { margin: 0; font-size: clamp(44px, 7vw, 92px); letter-spacing: -.05em; line-height: 1; color: var(--heading); text-wrap: balance; }
+.page-hero.member-hero .member-role { margin: 18px 0 0; font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; color: var(--blue-2); max-width: 60ch; }
+.member-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.member-side { display: grid; gap: 20px; }
+.member-photo { aspect-ratio: 1 / 1.05; border-radius: 28px; overflow: hidden; background: linear-gradient(150deg, var(--blue-2), var(--navy)); display: grid; place-items: center; box-shadow: var(--card-shadow); }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; }
+.member-photo span { font-size: clamp(90px, 14vw, 180px); font-weight: 700; color: #fff; letter-spacing: -.04em; }
+.member-card { border-radius: 24px; background: var(--surface); box-shadow: var(--card-shadow); border: 1px solid var(--line); padding: clamp(22px, 2.6vw, 34px); }
+.member-cv-head { display: flex; gap: 14px; align-items: center; }
+.member-cv-head strong { display: block; font-size: 18px; color: var(--heading); }
+.member-cv-head small { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+.member-ico { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: color-mix(in srgb, var(--blue-2) 14%, transparent); color: var(--blue-2); }
+.member-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.member-about h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font: 700 15px/1.2 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--heading); }
+.member-bio { margin: 0; color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.8; white-space: pre-line; }
+.member-bio.is-empty { font-style: italic; }
+@media (max-width: 860px) {
+  .member-grid { grid-template-columns: 1fr; }
+  .member-photo { aspect-ratio: 4 / 3.4; }
+}
