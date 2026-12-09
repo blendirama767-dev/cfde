@@ -1161,3 +1161,10 @@ a.way:hover > i { transform: translateX(4px); }
 /* touch devices: lighter hero layers (big blurred layers are costly on phones) */
 .hero.is-touch .hero-aurora { filter: blur(48px); animation: none; will-change: auto; }
 .hero.is-touch .door-glow { filter: blur(6px); }
+
+/* team groups (Board / Staff) */
+.team-group + .team-group { margin-top: clamp(56px, 7vw, 96px); }
+.team-group-head { display: flex; align-items: baseline; gap: 14px 22px; flex-wrap: wrap; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.team-group-head h3 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.03em; color: var(--heading); }
+.team-group-head p { margin: 0; flex: 1 1 320px; color: var(--muted); font-size: 16px; }
+.team-count { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--blue-2) 16%, transparent); color: var(--blue-2); font-weight: 700; font-size: 14px; }

@@ -197,6 +197,7 @@ const translations = {
 
 /* ---- Official texts from the CFDE website guide (statute-based) ---- */
 Object.assign(translations.sq, {
+  team_board: "Bordi Ekzekutiv", team_board_text: "Propozon planet dhe programet e organizatës dhe përgatit raportet për Kuvendin.", team_staff: "Stafi", team_staff_text: "Njerëzit që e mbajnë CFDE-në në punë çdo ditë.",
   chat_title: "Asistenti i CFDE-së", chat_sub: "Përgjigje të menjëhershme", chat_fab: "Pyet CFDE", chat_close: "Mbyll chat-in", chat_send: "Dërgo",
   chat_placeholder: "Shkruaj pyetjen…", chat_call: "Telefono", chat_wa: "Shkruaj në WhatsApp",
   chat_greeting: "Përshëndetje! 👋 Jam asistenti i Qendrës për Edukim Digjital. Zgjidh një pyetje më poshtë ose shkruaj pyetjen tënde.",
@@ -268,6 +269,7 @@ Object.assign(translations.sq, {
 });
 
 Object.assign(translations.en, {
+  team_board: "Executive Board", team_board_text: "Proposes the organization’s plans and programs and prepares reports for the Assembly.", team_staff: "Staff", team_staff_text: "The people who keep CFDE running every day.",
   chat_title: "CFDE assistant", chat_sub: "Instant answers", chat_fab: "Ask CFDE", chat_close: "Close chat", chat_send: "Send",
   chat_placeholder: "Type your question…", chat_call: "Call", chat_wa: "Message on WhatsApp",
   chat_greeting: "Hello! 👋 I’m the Digital Education Center assistant. Pick a question below or type your own.",
@@ -339,6 +341,7 @@ Object.assign(translations.en, {
 });
 
 translations.de = Object.assign({}, translations.en, translations.de, {
+  team_board: "Vorstand", team_board_text: "Schlägt die Pläne und Programme der Organisation vor und erstellt Berichte für die Mitgliederversammlung.", team_staff: "Team", team_staff_text: "Die Menschen, die CFDE jeden Tag am Laufen halten.",
   chat_title: "CFDE-Assistent", chat_sub: "Sofortige Antworten", chat_fab: "CFDE fragen", chat_close: "Chat schließen", chat_send: "Senden",
   chat_placeholder: "Ihre Frage…", chat_call: "Anrufen", chat_wa: "Auf WhatsApp schreiben",
   chat_greeting: "Hallo! 👋 Ich bin der Assistent des Zentrums für digitale Bildung. Wählen Sie unten eine Frage oder schreiben Sie Ihre eigene.",
