@@ -197,6 +197,7 @@ const translations = {
 
 /* ---- Official texts from the CFDE website guide (statute-based) ---- */
 Object.assign(translations.sq, {
+  home_team_link: "Njihu me gjithë ekipin",
   team_read_profile: "Lexo profilin", team_view_cv: "Shiko CV", team_back: "← Kthehu te ekipi", team_back_short: "Kthehu te ekipi", team_profile: "Profili i anëtarit", team_about_member: "Rreth anëtarit", team_cv_title: "CV", team_cv_ready: "CV-ja është gati për t’u hapur ose shkarkuar.", team_cv_none: "CV-ja do të publikohet së shpejti.", team_open_cv: "Hape CV-në", team_download_cv: "Shkarko CV", team_no_bio: "Biografia do të shtohet së shpejti.", team_notfound: "Ky profil nuk ekziston.",
   team_board: "Bordi Ekzekutiv", team_board_text: "Propozon planet dhe programet e organizatës dhe përgatit raportet për Kuvendin.", team_staff: "Stafi", team_staff_text: "Njerëzit që e mbajnë CFDE-në në punë çdo ditë.",
   chat_title: "Asistenti i CFDE-së", chat_sub: "Përgjigje të menjëhershme", chat_fab: "Pyet CFDE", chat_close: "Mbyll chat-in", chat_send: "Dërgo",
@@ -270,6 +271,7 @@ Object.assign(translations.sq, {
 });
 
 Object.assign(translations.en, {
+  home_team_link: "Meet the whole team",
   team_read_profile: "Read profile", team_view_cv: "View CV", team_back: "← Back to the team", team_back_short: "Back to the team", team_profile: "Member profile", team_about_member: "About the member", team_cv_title: "CV", team_cv_ready: "The CV is ready to open or download.", team_cv_none: "The CV will be published soon.", team_open_cv: "Open CV", team_download_cv: "Download CV", team_no_bio: "The biography will be added soon.", team_notfound: "This profile does not exist.",
   team_board: "Executive Board", team_board_text: "Proposes the organization’s plans and programs and prepares reports for the Assembly.", team_staff: "Staff", team_staff_text: "The people who keep CFDE running every day.",
   chat_title: "CFDE assistant", chat_sub: "Instant answers", chat_fab: "Ask CFDE", chat_close: "Close chat", chat_send: "Send",
@@ -343,6 +345,7 @@ Object.assign(translations.en, {
 });
 
 translations.de = Object.assign({}, translations.en, translations.de, {
+  home_team_link: "Das ganze Team kennenlernen",
   team_read_profile: "Profil lesen", team_view_cv: "Lebenslauf", team_back: "← Zurück zum Team", team_back_short: "Zurück zum Team", team_profile: "Mitgliederprofil", team_about_member: "Über das Mitglied", team_cv_title: "Lebenslauf", team_cv_ready: "Der Lebenslauf kann geöffnet oder heruntergeladen werden.", team_cv_none: "Der Lebenslauf wird in Kürze veröffentlicht.", team_open_cv: "Lebenslauf öffnen", team_download_cv: "Herunterladen", team_no_bio: "Die Biografie wird in Kürze ergänzt.", team_notfound: "Dieses Profil existiert nicht.",
   team_board: "Vorstand", team_board_text: "Schlägt die Pläne und Programme der Organisation vor und erstellt Berichte für die Mitgliederversammlung.", team_staff: "Team", team_staff_text: "Die Menschen, die CFDE jeden Tag am Laufen halten.",
   chat_title: "CFDE-Assistent", chat_sub: "Sofortige Antworten", chat_fab: "CFDE fragen", chat_close: "Chat schließen", chat_send: "Senden",
@@ -645,7 +648,7 @@ if (finePointer && !reducedMotion) {
     }
     if (data.vb) { const a = el("a", "chat-btn vb", "Viber"); a.href = `viber://chat?number=%2B${data.vb}`; row.append(a); }
     if (data.tel) { const a = el("a", "chat-btn", t("chat_call")); a.href = `tel:+${data.tel}`; row.append(a); }
-    const c = el("a", "chat-btn ghost", t("nav_contact")); c.href = "contact.html"; row.append(c);
+    const c = el("a", "chat-btn ghost", t("nav_contact")); c.href = "contact"; row.append(c);
     wrap.append(row);
   }
 
